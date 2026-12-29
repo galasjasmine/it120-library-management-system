@@ -232,16 +232,14 @@ $env:DATABASE_URL="sqlite:///library.db"; flask --app wsgi init-db; flask --app 
 
 ## Documentation
 
-- [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md): full project documentation (export it to PDF for submission)
-- [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md): step-by-step script for the demonstration video
+- [docs/IT_120_Final_Project_Documentation.pdf](docs/IT_120_Final_Project_Documentation.pdf): final PDF project documentation
 
 ## Final submission package
 
 Prepare the classroom submission with these items:
 
 1. **GitHub repository link**: source code and this README, `.env.example`, `Dockerfile`, `docker-compose.yml`/`compose.yaml`, tests, and documentation.
-2. **PDF file**: export `docs/DOCUMENTATION.md` to PDF. Section 5 contains the complete seven-item Software Design Pattern Implementation section.
-3. **Screenshots**: place proof images in `docs/screenshots/` and include them in the PDF:
-   image build, `docker ps`, port mapping, named volume, browser access, `/health`, logs/inspect/lifecycle, and persistence.
+2. **PDF file**: submit `docs/IT_120_Final_Project_Documentation.pdf`, including the Software Design Pattern Implementation section.
+3. **Screenshots**: the PDF includes the dashboard and database health verification screenshots.
 4. **YouTube demo link**: upload as Public or Unlisted and submit only the link; do not upload the raw `.mp4` as the deliverable.
 5. **Three group members**: replace the generic Member 1/2/3 labels with the actual names and contributions before submission.
