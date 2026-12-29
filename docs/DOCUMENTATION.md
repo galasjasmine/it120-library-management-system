@@ -8,7 +8,7 @@ Caraga State University – College of Computing and Information Sciences
 |---|---|
 | Group members | Member 1 · Member 2 · Member 3 |
 | Instructor | Instructor name — replace before submission |
-| GitHub repository | Replace with the public/group GitHub repository URL |
+| GitHub repository | https://github.com/galasjasmine/it120-library-management-system |
 | Demonstration video | Replace with the Public/Unlisted YouTube URL |
 | Date submitted | December 30, 2026 |
 

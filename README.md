@@ -49,7 +49,7 @@ docker compose version
 
 ```bash
 # 1. Get the code
-git clone <your-repository-url> library-system
+git clone https://github.com/galasjasmine/it120-library-management-system.git library-system
 cd library-system
 
 # 2. Create your environment file and set a password and secret key
