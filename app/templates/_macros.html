@@ -1,0 +1,16 @@
+{% macro status_badge(loan) -%}
+  <span class="badge badge-{{ loan.status | lower }}">{{ loan.status }}</span>
+{%- endmacro %}
+
+{% macro return_button(loan, next_url) -%}
+  {% if not loan.is_returned %}
+  <form method="post" action="{{ url_for('loans.return_book', loan_id=loan.id) }}" class="inline">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <button class="btn btn-small btn-outline" type="submit">Return</button>
+  </form>
+  {% endif %}
+{%- endmacro %}
+
+{% macro peso(amount) -%}
+  ₱{{ '{:,.2f}'.format(amount or 0) }}
+{%- endmacro %}

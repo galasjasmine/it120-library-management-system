@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge, return_button, peso %}
+{% block title %}Loans{% endblock %}
+{% block content %}
+<div class="page-head row">
+  <div>
+    <h1>Loans</h1>
+    <p class="muted">Borrowing and returning records.</p>
+  </div>
+  <a class="btn" href="{{ url_for('loans.borrow') }}">+ Borrow a book</a>
+</div>
+
+<nav class="tabs">
+  {% for s in statuses %}
+  <a href="{{ url_for('loans.index', status=s) }}" class="{{ 'active' if s == status }}">{{ s | capitalize }}</a>
+  {% endfor %}
+</nav>
+
+<section class="card">
+  {% if loans %}
+  <table>
+    <thead><tr><th>#</th><th>Book</th><th>Member</th><th>Borrowed</th><th>Due</th><th>Returned</th><th class="num">Fine</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for loan in loans %}
+      <tr>
+        <td>{{ loan.id }}</td>
+        <td>{{ loan.book.title }}</td>
+        <td><a href="{{ url_for('members.detail', member_id=loan.member_id) }}">{{ loan.member.full_name }}</a></td>
+        <td>{{ loan.borrowed_on.strftime('%b %d, %Y') }}</td>
+        <td class="{{ 'text-danger' if loan.is_overdue }}">{{ loan.due_date.strftime('%b %d, %Y') }}</td>
+        <td>{{ loan.returned_on.strftime('%b %d, %Y') if loan.returned_on else '—' }}</td>
+        <td class="num">{{ peso(loan.fine) if loan.fine else '—' }}</td>
+        <td>{{ status_badge(loan) }}</td>
+        <td class="actions">{{ return_button(loan, url_for('loans.index', status=status)) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No {{ status if status != 'all' else '' }} loans.</p>
+  {% endif %}
+</section>
+{% endblock %}

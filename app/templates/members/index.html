@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="page-head row">
+  <div>
+    <h1>Members</h1>
+    <p class="muted">{{ members|length }} member{{ '' if members|length == 1 else 's' }}{% if q %} matching “{{ q }}”{% endif %}</p>
+  </div>
+  <a class="btn" href="{{ url_for('members.create') }}">+ Register member</a>
+</div>
+
+<form class="search" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by name, email or phone">
+  <button class="btn btn-outline" type="submit">Search</button>
+  {% if q %}<a href="{{ url_for('members.index') }}">Clear</a>{% endif %}
+</form>
+
+<section class="card">
+  {% if members %}
+  <table>
+    <thead><tr><th>Card no.</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th class="num">Borrowed</th><th></th></tr></thead>
+    <tbody>
+    {% for m in members %}
+      <tr>
+        <td><code>{{ m.code }}</code></td>
+        <td><a href="{{ url_for('members.detail', member_id=m.id) }}"><strong>{{ m.full_name }}</strong></a></td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.phone or '—' }}</td>
+        <td>{{ m.joined_on.strftime('%b %d, %Y') }}</td>
+        <td class="num">{{ active[m.id] }}</td>
+        <td class="actions">
+          <a class="btn btn-small btn-outline" href="{{ url_for('members.detail', member_id=m.id) }}">View</a>
+          <a class="btn btn-small btn-outline" href="{{ url_for('members.edit', member_id=m.id) }}">Edit</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No members found. <a href="{{ url_for('members.create') }}">Register a member</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

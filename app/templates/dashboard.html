@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge, return_button %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <p class="muted">Overview of the library collection and current loans.</p>
+</div>
+
+<section class="stats">
+  <div class="stat"><span class="stat-value">{{ stats.titles }}</span><span class="stat-label">Book titles</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.available_copies }} / {{ stats.total_copies }}</span><span class="stat-label">Copies on shelf</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.members }}</span><span class="stat-label">Members</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.active_loans }}</span><span class="stat-label">Books on loan</span></div>
+  <div class="stat {{ 'stat-alert' if stats.overdue_loans }}"><span class="stat-value">{{ stats.overdue_loans }}</span><span class="stat-label">Overdue</span></div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-head">
+      <h2>Overdue books</h2>
+      <a href="{{ url_for('loans.index', status='overdue') }}">View all</a>
+    </div>
+    {% if overdue_loans %}
+    <table>
+      <thead><tr><th>Book</th><th>Member</th><th>Due</th><th></th></tr></thead>
+      <tbody>
+      {% for loan in overdue_loans %}
+        <tr>
+          <td>{{ loan.book.title }}</td>
+          <td><a href="{{ url_for('members.detail', member_id=loan.member_id) }}">{{ loan.member.full_name }}</a></td>
+          <td class="text-danger">{{ loan.due_date.strftime('%b %d, %Y') }}</td>
+          <td class="actions">{{ return_button(loan, url_for('main.dashboard')) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No overdue books. 🎉</p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Recent activity</h2>
+      <a href="{{ url_for('loans.index', status='all') }}">View all</a>
+    </div>
+    {% if recent_loans %}
+    <table>
+      <thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for loan in recent_loans %}
+        <tr>
+          <td>{{ loan.book.title }}</td>
+          <td>{{ loan.member.full_name }}</td>
+          <td>{{ loan.borrowed_on.strftime('%b %d') }}</td>
+          <td>{{ status_badge(loan) }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No loans yet. <a href="{{ url_for('loans.borrow') }}">Lend the first book</a>.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

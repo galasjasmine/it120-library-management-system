@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Borrow a book{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Borrow a book</h1>
+  <p class="muted">Loan period: {{ loan_days }} days · Limit: {{ max_loans }} books per member</p>
+</div>
+
+<form class="card form narrow" method="post">
+  <label>Book *
+    <select name="book_id" required>
+      <option value="">— Choose an available book —</option>
+      {% for b in books %}
+      <option value="{{ b.id }}" {{ 'selected' if b.id == selected_book }}>
+        {{ b.title }} — {{ b.author }} ({{ b.available_copies }} available)
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Member *
+    <select name="member_id" required>
+      <option value="">— Choose a member —</option>
+      {% for m in members %}
+      <option value="{{ m.id }}" {{ 'selected' if m.id == selected_member }}>{{ m.full_name }} ({{ m.code }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% if not books %}<p class="text-danger">No books are available to borrow right now.</p>{% endif %}
+  {% if not members %}<p class="text-danger">Register a member first.</p>{% endif %}
+  <div class="form-actions">
+    <button class="btn" type="submit" {{ 'disabled' if not books or not members }}>Confirm loan</button>
+    <a href="{{ url_for('loans.index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

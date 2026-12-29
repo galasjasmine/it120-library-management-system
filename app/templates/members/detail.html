@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge, return_button, peso %}
+{% block title %}{{ member.full_name }}{% endblock %}
+{% block content %}
+{% set active_count = loans | rejectattr('is_returned') | list | length %}
+<div class="page-head row">
+  <div>
+    <h1>{{ member.full_name }}</h1>
+    <p class="muted"><code>{{ member.code }}</code> · {{ member.email }}{% if member.phone %} · {{ member.phone }}{% endif %} · member since {{ member.joined_on.strftime('%B %d, %Y') }}</p>
+  </div>
+  <div class="actions">
+    {% if active_count < max_loans %}
+    <a class="btn" href="{{ url_for('loans.borrow', member_id=member.id) }}">Lend a book</a>
+    {% endif %}
+    <a class="btn btn-outline" href="{{ url_for('members.edit', member_id=member.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('members.delete', member_id=member.id) }}" class="inline"
+          onsubmit="return confirm('Delete this member and their loan history?');">
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </form>
+  </div>
+</div>
+
+<p>Currently borrowing <strong>{{ active_count }}</strong> of a maximum of {{ max_loans }} books.</p>
+
+<section class="card">
+  <h2>Loan history</h2>
+  {% if loans %}
+  <table>
+    <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th class="num">Fine</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for loan in loans %}
+      <tr>
+        <td>{{ loan.book.title }}</td>
+        <td>{{ loan.borrowed_on.strftime('%b %d, %Y') }}</td>
+        <td>{{ loan.due_date.strftime('%b %d, %Y') }}</td>
+        <td>{{ loan.returned_on.strftime('%b %d, %Y') if loan.returned_on else '—' }}</td>
+        <td class="num">{{ peso(loan.fine) if loan.fine else '—' }}</td>
+        <td>{{ status_badge(loan) }}</td>
+        <td class="actions">{{ return_button(loan, url_for('members.detail', member_id=member.id)) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">This member has not borrowed any books yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

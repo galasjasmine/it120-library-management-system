@@ -1,0 +1,13 @@
+# Development override: live code reload using a BIND MOUNT.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build
+#
+# Your local ./app folder is mounted into the container, and Flask's debug
+# server restarts automatically whenever you save a file. Do not use in production.
+services:
+  web:
+    volumes:
+      - ./app:/app/app                      # bind mount: host folder -> container folder
+    environment:
+      FLASK_DEBUG: "1"
+    command: ["flask", "run", "--host=0.0.0.0", "--port=8000", "--debug"]

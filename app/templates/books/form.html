@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit book' if book else 'Add book' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ 'Edit “' ~ book.title ~ '”' if book else 'Add a book' }}</h1>
+  {% if book %}<p class="muted">{{ book.borrowed_copies }} of {{ book.total_copies }} copies are currently borrowed.</p>{% endif %}
+</div>
+
+<form class="card form narrow" method="post">
+  <label>ISBN *
+    <input name="isbn" value="{{ values.get('isbn', '') }}" required maxlength="20" placeholder="9780132350884">
+  </label>
+  <label>Title *
+    <input name="title" value="{{ values.get('title', '') }}" required maxlength="200">
+  </label>
+  <label>Author *
+    <input name="author" value="{{ values.get('author', '') }}" required maxlength="150">
+  </label>
+  <div class="form-row">
+    <label>Category
+      <input name="category" value="{{ values.get('category', '') }}" maxlength="80" placeholder="e.g. Fiction">
+    </label>
+    <label>Published year
+      <input name="published_year" type="number" min="1000" max="2100" value="{{ values.get('published_year', '') }}">
+    </label>
+    <label>Total copies *
+      <input name="total_copies" type="number" min="1" max="1000" value="{{ values.get('total_copies', 1) }}" required>
+    </label>
+  </div>
+  <div class="form-actions">
+    <button class="btn" type="submit">{{ 'Save changes' if book else 'Add book' }}</button>
+    <a href="{{ url_for('books.index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

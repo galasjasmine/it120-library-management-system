@@ -1,0 +1,20 @@
+# Files NOT copied into the image (smaller, faster, and no secrets in the image)
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+*.db
+tests
+docs
+*.md
+compose*.yaml
+Dockerfile
+.dockerignore
+.vscode
+.idea

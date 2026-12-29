@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="page-head row">
+  <div>
+    <h1>Books</h1>
+    <p class="muted">{{ books|length }} title{{ '' if books|length == 1 else 's' }}{% if q %} matching “{{ q }}”{% endif %}</p>
+  </div>
+  <a class="btn" href="{{ url_for('books.create') }}">+ Add book</a>
+</div>
+
+<form class="search" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by title, author, ISBN or category">
+  <button class="btn btn-outline" type="submit">Search</button>
+  {% if q %}<a href="{{ url_for('books.index') }}">Clear</a>{% endif %}
+</form>
+
+<section class="card">
+  {% if books %}
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>Category</th><th>Year</th><th>ISBN</th><th class="num">Available</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for book in books %}
+      <tr>
+        <td><strong>{{ book.title }}</strong></td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category or '—' }}</td>
+        <td>{{ book.published_year or '—' }}</td>
+        <td><code>{{ book.isbn }}</code></td>
+        <td class="num">
+          <span class="badge {{ 'badge-returned' if book.available_copies else 'badge-overdue' }}">
+            {{ book.available_copies }} / {{ book.total_copies }}
+          </span>
+        </td>
+        <td class="actions">
+          {% if book.available_copies %}
+          <a class="btn btn-small" href="{{ url_for('loans.borrow', book_id=book.id) }}">Lend</a>
+          {% endif %}
+          <a class="btn btn-small btn-outline" href="{{ url_for('books.edit', book_id=book.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('books.delete', book_id=book.id) }}" class="inline"
+                onsubmit="return confirm('Delete this book? Its loan history will also be removed.');">
+            <button class="btn btn-small btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No books found. <a href="{{ url_for('books.create') }}">Add a book</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}
